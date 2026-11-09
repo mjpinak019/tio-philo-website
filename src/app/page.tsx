@@ -187,6 +187,7 @@ export default function Home() {
               <p className="eyebrow">LET’S MAKE IT BREW-TIFUL</p>
               <h2 id="contact-heading">Book us for<br /><em>your next event.</em></h2>
               <p>Tell us your event date, venue, and preferred cup package.<br />We’ll take it from there.</p>
+              <a className="button booking-form-button" href={site.bookingFormUrl} target="_blank" rel="noopener noreferrer">Send a booking request <Arrow /></a>
             </div>
             <div className="contact-details">
               <p className="eyebrow">CALL OR TEXT</p>

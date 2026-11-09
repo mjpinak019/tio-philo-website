@@ -10,6 +10,7 @@ export const site = {
     { label: "0976-099-1001", href: "tel:+639760991001" },
   ],
   facebookUrl: "https://www.facebook.com/tiophilo",
+  bookingFormUrl: "https://docs.google.com/forms/d/e/1FAIpQLSdZgjz3hELxe2hO7Xgp7_QpolL4Fu7n9w7gjcAMvZFAoEUGcg/viewform",
   facebookName: "TIO PHILO",
   facebookQr: "/brand/tio-philo-facebook-qr.svg",
   flyer: "/brand/tio-philo-flyer-v3.png",
