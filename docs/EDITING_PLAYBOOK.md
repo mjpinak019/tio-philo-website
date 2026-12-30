@@ -165,16 +165,50 @@ Some subtle decorative shades are specified directly in later rules. Review them
 
 ### Seasonal decorations and looping animation
 
-The SVG artwork is in `src/components/seasonal-decorations.tsx`. Its three layouts are `hero`, `pine`, and `ornaments`. In `page.tsx`, `<SeasonalDecorations variant="hero" />` selects a layout, much like passing a property to a child LWC. An omitted variant defaults to `pine`.
+The New Year artwork is in `src/components/seasonal-decorations.tsx`. Its three layouts are `hero`, `confetti`, and `celebration`. In `page.tsx`, `<SeasonalDecorations variant="hero" />` selects a layout, much like passing a property to a child LWC. An omitted variant defaults to `confetti` (without a horn). The other two layouts add a gently moving party horn with an unfurling ribbon.
 
 To change the appearance, find the seasonal block near the end of `globals.css`:
 
 - Change the `.seasonal-decor` color or individual SVG opacity to adjust visibility.
-- Change the `8s`, `6s`, or `7s` animation durations to adjust speed; longer times are slower.
+- Change the `8s` horn or `12s` confetti animation durations to adjust speed; longer times are slower.
 - Change the small rotation or translation values in `@keyframes` to adjust movement. Keep movement away from text and controls.
 - Keep the reduced-motion media rules so visitors who request less motion receive a static page.
 
 To remove the seasonal artwork, remove the four `<SeasonalDecorations ... />` tags and its import from `page.tsx`. The associated component and CSS can remain for next season. To stop drink illustrations floating as well, remove the `.drink-line-art` animation rules from the `prefers-reduced-motion: no-preference` block.
+
+### Cart album and event feedback
+
+Both sections read arrays from `src/lib/site.ts`, much like an LWC iterates a JavaScript array with `for:each`. There is no Salesforce query or database write here: saving the array changes the next local render/build.
+
+For the album, put an actual photo in `public/photos/cart/`, then add a `cartPhotos` entry:
+
+```ts
+{
+  id: "my-next-setup",
+  src: "/photos/cart/my-next-setup.jpg",
+  alt: "Describe what is actually visible in this photo",
+  caption: "Our coffee corner",
+  detail: "Your event label",
+  position: "50% 50%",
+},
+```
+
+The initial three entries show one supplied photo and two details of it. Replace these entries as you add other photos; keep at least three entries for the wide looping strip. `position` is the crop's focus point. Optional `zoom: 1.5` enlarges a detail via CSS only; omit it to show the regular photo. The component applies `publicAssetPath` so the same paths work on the custom domain and a GitHub Pages repository prefix.
+
+`CartGallery({ photos })` receives typed props, similar to an LWC `@api photos` property. It has `"use client"` because its button handles clicks. `useState(false)` stores whether the gallery is paused; `setPaused` updates that value and React updates `data-paused` and the button label. This is temporary browser state, like an LWC component field, not a saved record. CSS moves two identical groups from `translateX(-50%)` to `translateX(0)` over 42 seconds for a continuous **left-to-right** loop. The duplicate group is hidden from screen readers and the tab order. Hover/focus pauses motion, and the button provides a persistent pause. Reduced-motion visitors get a manually scrollable, nonduplicated gallery.
+
+For feedback, edit an existing `eventFeedback` object:
+
+```ts
+{
+  id: "event-01",
+  event: "The event label approved by the client",
+  quote: "Paste the actual guest feedback here.",
+  clientName: "Approved display name",
+},
+```
+
+`EventFeedbackCards` is a Server Component: it only renders data, so it needs no browser state or `"use client"`. Its `item.quote ? ... : ...` is comparable to an LWC conditional template. `quote: null` shows an explicit placeholder. A real quote renders as a `<blockquote>` with the display name beneath it. Add genuine feedback with permission; no example endorsements are prefilled.
 
 ### Text size
 

@@ -1,56 +1,53 @@
-type SeasonalVariant = "hero" | "pine" | "ornaments";
+import type { CSSProperties } from "react";
 
-function PineSprig() {
-  return (
-    <svg className="seasonal-pine" viewBox="0 0 220 180" fill="none" focusable="false">
-      <path d="M18 168C60 137 110 88 193 19M68 127L57 75M97 101L94 44M125 77L140 30M96 103L157 103M65 131L125 138" />
-      <path d="M59 86L43 76M61 97L41 87M63 108L44 99M65 118L48 111M94 57L80 43M95 70L77 56M96 83L80 71M97 94L83 84M137 40L130 24M132 52L124 35M128 65L120 49M109 103L119 89M123 103L135 88M139 103L151 92M77 133L89 120M91 135L105 123M106 137L119 126M167 41L167 21M156 50L155 30M146 59L143 42M160 47L180 49M148 57L167 60M136 67L155 72" />
-      <circle cx="92" cy="116" r="4" />
-      <circle cx="101" cy="123" r="3" />
-    </svg>
-  );
-}
+type SeasonalVariant = "hero" | "confetti" | "celebration";
 
-function HangingOrnaments() {
+function PartyHorn() {
   return (
-    <svg className="seasonal-hanging" viewBox="0 0 140 210" fill="none" focusable="false">
-      <g className="seasonal-ornament">
-        <path d="M37 0V65M31 65H43V72H31Z" />
-        <circle cx="37" cy="94" r="23" />
-        <path d="M37 77L41 90L54 94L41 98L37 111L33 98L20 94L33 90Z" />
-      </g>
-      <g className="seasonal-ornament seasonal-ornament-late">
-        <path d="M104 0V113M99 113H109V120H99Z" />
-        <circle cx="104" cy="139" r="20" />
-        <path d="M88 128C98 135 110 135 120 128M85 139C98 146 110 146 123 139M89 151C99 155 109 155 119 151" />
+    <svg className="seasonal-horn" viewBox="0 0 200 180" fill="none" focusable="false">
+      <g className="party-horn-body">
+        <path className="party-horn-fill" d="M28 145L78 62L117 101L36 153Z" />
+        <path d="M28 145L78 62L117 101L36 153ZM21 150L29 143L38 152L31 159Z" />
+        <path d="M46 117L64 135M59 95L85 121M72 74L105 107" />
+        <path d="M79 62C91 59 122 90 117 101C105 104 74 73 79 62Z" />
+        <path className="party-horn-ribbon" pathLength="1" d="M112 68C133 48 117 28 138 25C157 23 159 45 146 45C134 45 141 31 149 36" />
+        <g className="party-horn-burst">
+          <path d="M121 83L144 77M101 55L104 37M129 59L140 48M153 65L163 62" />
+          <circle cx="162" cy="37" r="2" />
+          <path d="M168 84L173 89L178 84L173 79Z" />
+        </g>
       </g>
     </svg>
   );
 }
 
-function QuietStars() {
+// Fixed positions keep server HTML and browser hydration identical.
+const confettiPieces = [
+  [4, 12, -2], [11, 55, -8], [23, 92, -4], [89, 17, -10],
+  [95, 42, -1], [85, 78, -7], [6, 81, -11], [76, 6, -5],
+  [97, 88, -3], [44, 4, -9], [61, 94, -6], [2, 38, 0],
+] as const;
+
+function Confetti() {
   return (
-    <svg className="seasonal-stars" viewBox="0 0 180 160" fill="none" focusable="false">
-      <g className="seasonal-star">
-        <path d="M48 14L52 29L67 33L52 37L48 52L44 37L29 33L44 29Z" />
-      </g>
-      <g className="seasonal-star seasonal-star-late">
-        <path d="M133 75L136 86L147 89L136 92L133 103L130 92L119 89L130 86Z" />
-      </g>
-      <g className="seasonal-star seasonal-star-last">
-        <path d="M37 114V130M29 122H45M97 23V33M92 28H102" />
-      </g>
-    </svg>
+    <div className="seasonal-confetti">
+      {confettiPieces.map(([left, top, delay], index) => (
+        <span
+          key={index}
+          className={`confetti-piece confetti-tone-${index % 3}`}
+          style={{ left: `${left}%`, top: `${top}%`, "--confetti-delay": `${delay}s` } as CSSProperties}
+        />
+      ))}
+    </div>
   );
 }
 
-// Decorative server-rendered SVGs; CSS handles the slow looping motion.
-export function SeasonalDecorations({ variant = "pine" }: { variant?: SeasonalVariant }) {
+// CSS animates these decorative elements; no timers or client bundle are needed.
+export function SeasonalDecorations({ variant = "confetti" }: { variant?: SeasonalVariant }) {
   return (
     <div className={`seasonal-decor seasonal-decor-${variant}`} aria-hidden="true">
-      <PineSprig />
-      <QuietStars />
-      {variant !== "pine" && <HangingOrnaments />}
+      <Confetti />
+      {variant !== "confetti" && <PartyHorn />}
     </div>
   );
 }

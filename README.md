@@ -29,7 +29,9 @@ Open the local URL printed by Next.js, normally http://localhost:3000.
 - `src/lib/site.ts`: brand messages, verses, flavors, six package prices, add-ons, phone numbers, Facebook URL, and photo paths.
 - `src/app/page.tsx`: service, menu, packages, Love Wall, faith, and booking sections.
 - `src/app/globals.css`: layout, responsive styles, and brand colors.
-- `src/components/seasonal-decorations.tsx`: minimalist evergreen sprigs, stars, and hanging ornaments behind the hero, flavors, packages, and contact sections. The seasonal CSS block controls their placement, low opacity, and slow loops; reduced-motion settings disable animation.
+- `src/components/seasonal-decorations.tsx`: New Year party-horn line art and sparse gold/sage confetti behind the hero, flavors, packages, and contact sections. CSS controls their placement and slow loops; reduced-motion settings disable animation.
+- `src/components/cart-gallery.tsx`: actual cart photos in a continuous left-to-right album, with pause/resume, hover/focus pause, and a static scrollable view for reduced motion. The `cartPhotos` array in `src/lib/site.ts` supplies its content.
+- `src/components/event-feedback.tsx`: recent-event feedback cards. The `eventFeedback` array in `src/lib/site.ts` starts with clearly labeled placeholders; replace null quotes with genuine guest feedback when ready.
 - `public/brand/tio-philo-emblem.png`: the uploaded logo, copied without alteration. CSS frames the emblem to hide the source image's outer margins.
 - `public/brand/tio-philo-emblem-dark-transparent.png`: the dark hero logo with transparent outer background and transparent light areas inside the badge. The original dark JPG is retained as a reference. The header uses the original logo with CSS blending and brightness.
 - `public/brand/tio-philo-love-wall.png`: transparent brown Love Wall illustration used inside the labeled Love Wall card. See [asset notes](docs/ASSET_NOTES.md) for its source and generation prompt.
@@ -45,6 +47,12 @@ Open the local URL printed by Next.js, normally http://localhost:3000.
 Each photo entry's `illustration` selects a continuous-line drawing (`coffee`, `creamy`, or `refreshing`) while `src` is null. Edit these SVG paths in `src/components/drink-line-art.tsx` and their size/color in `globals.css`.
 
 The photos use `object-fit: cover`; landscape images around 1200 × 900 pixels work well. No stock or generated drink photos are presented as actual products.
+
+## Cart album and guest feedback
+
+The initial album uses the actual setup photo supplied in this conversation, plus two CSS detail views of that **same setup**. Its source is `public/photos/cart/tio-philo-setup.jpg`; it is not an AI-generated event photo. Add other setup photos to this folder and add entries to `cartPhotos` in `src/lib/site.ts`. A photo opens the original in a new tab. Keep `id` unique and write accurate `alt` text. `position` and optional `zoom` change the visible crop without editing the source file.
+
+For reviews, edit `eventFeedback` in the same file. Set `quote` to the real feedback, `clientName` to the approved display name, and `event` to the event label. A `null` quote keeps the "Guest feedback coming soon" placeholder. See the [editing playbook](docs/EDITING_PLAYBOOK.md#cart-album-and-event-feedback) for examples and an LWC comparison.
 
 ## Brand references
 

@@ -97,3 +97,59 @@ export const drinkPhotos: DrinkPhoto[] = [
     src: null,
   },
 ];
+
+export type CartPhoto = {
+  id: string;
+  src: string;
+  alt: string;
+  caption: string;
+  detail: string;
+  position: string;
+  zoom?: number;
+};
+
+// Three views of the same supplied setup photo, not three separate events.
+// Add more real photos to public/photos/cart and give every entry a unique id.
+export const cartPhotos: CartPhoto[] = [
+  {
+    id: "cart-setup",
+    src: "/photos/cart/tio-philo-setup.jpg",
+    alt: "The actual Tio Philo coffee cart with flowers, greenery, a Love Wall easel, and a draped table",
+    caption: "The coffee corner",
+    detail: "Our actual cart setup",
+    position: "50% 50%",
+  },
+  {
+    id: "coffee-bar-detail",
+    src: "/photos/cart/tio-philo-setup.jpg",
+    alt: "A closer view of the coffee equipment, syrups, menu, and flowers on our cart",
+    caption: "Ready to brew",
+    detail: "A detail from the same setup",
+    position: "43% 22%",
+    zoom: 1.8,
+  },
+  {
+    id: "love-wall-detail",
+    src: "/photos/cart/tio-philo-setup.jpg",
+    alt: "A closer view of the Love Wall easel and the flower-decorated table beside our coffee cart",
+    caption: "A little extra love",
+    detail: "Our Love Wall corner",
+    position: "88% 58%",
+    zoom: 1.6,
+  },
+];
+
+export type EventFeedback = {
+  id: string;
+  event: string;
+  quote: string | null;
+  clientName: string | null;
+};
+
+// Intentionally empty: only add genuine client quotes approved for publication.
+// A null quote displays a clearly labeled placeholder, without a fake review/rating.
+export const eventFeedback: EventFeedback[] = [
+  { id: "event-01", event: "Recent celebrations · 01", quote: null, clientName: null },
+  { id: "event-02", event: "Recent celebrations · 02", quote: null, clientName: null },
+  { id: "event-03", event: "Recent celebrations · 03", quote: null, clientName: null },
+];

@@ -2,8 +2,10 @@ import Image from "next/image";
 import { BrandLogo } from "@/components/brand-logo";
 import { PhotoPlaceholder } from "@/components/photo-placeholder";
 import { SeasonalDecorations } from "@/components/seasonal-decorations";
+import { CartGallery } from "@/components/cart-gallery";
+import { EventFeedbackCards } from "@/components/event-feedback";
 import { publicAssetPath } from "@/lib/paths";
-import { addOns, drinkPhotos, flavors, packages, site, verses } from "@/lib/site";
+import { addOns, cartPhotos, drinkPhotos, eventFeedback, flavors, packages, site, verses } from "@/lib/site";
 import loveWall from "../../public/brand/tio-philo-love-wall.png";
 
 function Arrow() {
@@ -28,6 +30,7 @@ export default function Home() {
           <a href="#service">Our service</a>
           <a href="#flavors">Flavors</a>
           <a href="#packages">Packages</a>
+          <a href="#our-cart">Our cart</a>
           <a className="nav-book" href="#contact">Book an event <Arrow /></a>
         </nav>
       </header>
@@ -105,7 +108,7 @@ export default function Home() {
         </section>
 
         <section className="packages-section seasonal-stage" id="packages" aria-labelledby="packages-heading">
-          <SeasonalDecorations variant="ornaments" />
+          <SeasonalDecorations variant="celebration" />
           <div className="wrap section-space">
             <div className="section-heading section-heading-inline">
               <div>
@@ -165,6 +168,29 @@ export default function Home() {
           </div>
         </section>
 
+        <section className="cart-section section-space" id="our-cart" aria-labelledby="cart-heading">
+          <div className="section-heading section-heading-inline wrap">
+            <div>
+              <p className="eyebrow">THE TIO PHILO EXPERIENCE</p>
+              <h2 id="cart-heading">A corner of coffee.<br /><em>A part of your celebration.</em></h2>
+            </div>
+            <p>A warm welcome, a thoughtful setup,<br />and coffee made for the moment.</p>
+          </div>
+          <CartGallery photos={cartPhotos} />
+        </section>
+
+        <section className="feedback-section wrap section-space" id="feedback" aria-labelledby="feedback-heading">
+          <div className="section-heading section-heading-inline">
+            <div>
+              <p className="eyebrow">FROM OUR CELEBRATIONS</p>
+              <h2 id="feedback-heading">Kind words.<br /><em>Lovely memories.</em></h2>
+            </div>
+            <p>A space for the stories and notes<br />our guests share with us.</p>
+          </div>
+          <EventFeedbackCards feedback={eventFeedback} />
+          <a className="text-link feedback-invite" href={site.facebookUrl} target="_blank" rel="noopener noreferrer">Celebrated with us? Share your experience <Arrow /></a>
+        </section>
+
         <section className="faith-section" aria-labelledby="faith-heading">
           <div className="wrap faith-inner">
             <span className="faith-heart" aria-hidden="true">♡</span>
@@ -181,13 +207,12 @@ export default function Home() {
         </section>
 
         <section className="contact-section seasonal-stage" id="contact" aria-labelledby="contact-heading">
-          <SeasonalDecorations variant="ornaments" />
+          <SeasonalDecorations variant="celebration" />
           <div className="contact-inner wrap">
             <div>
               <p className="eyebrow">LET’S MAKE IT BREW-TIFUL</p>
               <h2 id="contact-heading">Book us for<br /><em>your next event.</em></h2>
               <p>Tell us your event date, venue, and preferred cup package.<br />We’ll take it from there.</p>
-              <a className="button booking-form-button" href={site.bookingFormUrl} target="_blank" rel="noopener noreferrer">Send a booking request <Arrow /></a>
             </div>
             <div className="contact-details">
               <p className="eyebrow">CALL OR TEXT</p>

@@ -18,7 +18,9 @@ tio-philo-website/
 │   │   ├── brand-logo.tsx           Uploaded logo component
 │   │   ├── drink-line-art.tsx       Continuous SVG drink drawings
 │   │   ├── photo-placeholder.tsx    Photo or empty-photo presentation
-│   │   ├── seasonal-decorations.tsx Minimalist Christmas line art
+│   │   ├── seasonal-decorations.tsx New Year horns and confetti
+│   │   ├── cart-gallery.tsx         Moving actual setup album
+│   │   ├── event-feedback.tsx       Reviews or labeled placeholders
 │   │   └── coffee-branch.tsx        Decorative SVG branch
 │   ├── lib/
 │   │   ├── site.ts                  Business data and DrinkPhoto type
@@ -131,7 +133,7 @@ export type DrinkPhoto = {
 
 ## 3. `src/app/page.tsx`: homepage
 
-**Inputs:** `BrandLogo`, `PhotoPlaceholder`, Next.js `Image`, the imported Love Wall illustration, six data exports from `site.ts`, and `publicAssetPath` from `paths.ts`. **Output:** the page at `/`. **Data writes/network calls:** none in this module.
+**Inputs:** `BrandLogo`, `PhotoPlaceholder`, `SeasonalDecorations`, `CartGallery`, `EventFeedbackCards`, Next.js `Image`, the imported Love Wall illustration, eight data exports from `site.ts`, and `publicAssetPath` from `paths.ts`. **Output:** the page at `/`. **Data writes/network calls:** none in this module.
 
 Next.js recognizes `page.tsx` as a route file. The function name `Home` is descriptive; the filename and directory determine the URL.
 
@@ -158,6 +160,8 @@ Next.js recognizes `page.tsx` as a route file. The function name `Home` is descr
 | Flavors | `id="flavors"` | Menu categories and three photo components |
 | Packages | `id="packages"` | Package table, add-ons, contact link |
 | Love Wall | `.love-section` | Labeled card with a transparent illustration, plus bold complimentary Love Wall copy |
+| Cart album | `id="our-cart"`, `.cart-section` | Actual setup photo/detail views in a left-to-right gallery with pause controls |
+| Guest feedback | `id="feedback"`, `.feedback-section` | Clearly labeled placeholders, replaced by real quotes when supplied |
 | Faith | `.faith-section`, `id="faith-heading"` | Community message and Isaiah/Romans quotations from the updated flyer |
 | Contact | `id="contact"` | Booking instructions, two phone links, Facebook link, and clickable QR code |
 | Footer | `.site-footer` | Copyright text, tagline, link back to hero |
@@ -310,18 +314,23 @@ The geometry is drawing data, not business logic. CSS controls its position, wid
 
 ### Seasonal decoration component
 
-`src/components/seasonal-decorations.tsx` exports `SeasonalDecorations({ variant = "pine" })`. The `SeasonalVariant` type permits `hero`, `pine`, or `ornaments`, similar to a small set of allowed LWC property values. The homepage uses it in the hero, flavors, packages, and contact sections.
+`src/components/seasonal-decorations.tsx` exports `SeasonalDecorations({ variant = "confetti" })`. The `SeasonalVariant` type permits `hero`, `confetti`, or `celebration`, similar to a small set of allowed LWC property values. The homepage uses it in the hero, flavors, packages, and contact sections.
 
 | Function | Purpose |
 | --- | --- |
-| `PineSprig()` | Return an evergreen sprig SVG with needles and two small berries |
-| `HangingOrnaments()` | Return two outlined baubles, grouped separately so they sway at different speeds |
-| `QuietStars()` | Return small star outlines grouped for staggered, gradual opacity changes |
-| `SeasonalDecorations({ variant })` | Combine the drawings and select a layout class; the `pine` variant omits baubles |
+| `PartyHorn()` | Return the outlined party horn, ribbon, and small celebratory strokes |
+| `Confetti()` | Map fixed positions to sparse gold/sage decorative pieces; negative delays stagger their motion |
+| `SeasonalDecorations({ variant })` | Combine the drawings and select a layout class; the `confetti` variant omits the horn |
 
 These are Server Components with no state, event handlers, timers, or browser APIs. CSS performs the motion after rendering. This is comparable to an LWC template with CSS keyframes, without requiring a JavaScript controller for the animation. `aria-hidden` and `focusable="false"` exclude the drawings from assistive navigation. `pointer-events: none` lets clicks reach the actual page controls.
 
-The seasonal CSS block uses `.seasonal-stage` to establish a local stacking context and `.seasonal-decor` to position clipped artwork behind content. Dark sections use pale gold outlines; light sections use muted brown. Increased stroke weight, larger drawings, and higher opacity make the artwork visible while keeping it behind the content. Mobile rules reduce decoration sizes and hide the hero baubles. The `ornament-sway`, `star-glow`, and `drink-float` keyframes animate rotation by up to four degrees each way, opacity, and an eight-pixel vertical travel respectively. They run only inside `prefers-reduced-motion: no-preference`; the reduced-motion rule also explicitly disables animation. Decorations are hidden when printing.
+The seasonal CSS block uses `.seasonal-stage` to establish a local stacking context and `.seasonal-decor` to position clipped artwork behind content. Dark sections use pale gold outlines; light sections use muted gold and sage. Mobile rules reduce the horn size and confetti count. `horn-toast`, `horn-unfurl`, `horn-burst`, and `confetti-drift` animate a gentle horn tilt, ribbon stroke length, small strokes, and drifting confetti. `drink-float` retains the existing drink-illustration motion. Animations run only inside `prefers-reduced-motion: no-preference`; the reduced-motion rule also explicitly disables them. Decorations are hidden when printing.
+
+### Cart gallery and feedback components
+
+`src/components/cart-gallery.tsx` exports `CartGallery({ photos }: { photos: CartPhoto[] })`. It is a Client Component because `useState` and the pause button need browser interaction. Think of `photos` as an LWC `@api` array and `paused` as a local component field. It renders the photo array twice for a seamless CSS loop; the second group has `aria-hidden` and no tab stops. It uses `publicAssetPath`, Next.js `Image` with explicit `sizes`, and local files without an image-server dependency. Clicking a photo opens its original. `data-paused` selects the paused CSS state. Reduced motion replaces automatic movement with horizontal scrolling. The initial album uses one genuine supplied setup photograph plus two clearly captioned detail views of the same setup.
+
+`src/components/event-feedback.tsx` exports `EventFeedbackCards({ feedback }: { feedback: EventFeedback[] })`. It stays a Server Component: each item renders an approved quote/name, or an explicitly labeled placeholder when `quote` is null. No invented guest names, quotes, or ratings are included. `cartPhotos`, `eventFeedback`, `CartPhoto`, and `EventFeedback` live in `src/lib/site.ts`; change content there rather than inside the components. The homepage places both sections after the Love Wall and before the faith section.
 
 ## 8. `src/app/globals.css`: style reference
 
